@@ -21,6 +21,9 @@
 .
 ├── index.html
 ├── lab1.html ~ lab5.html
+├── start.cmd / check.cmd   # 双击即可：启动预览 / 只做自检
+├── start.ps1               # 启动脚本本体（自检 + 本地服务器）
+├── tools/check_site.py     # 站点自检脚本（仅标准库）
 ├── assets/
 │   ├── css/style.css       # 全站样式
 │   ├── js/log.js           # 代码高亮 + 复制按钮（无依赖）
@@ -29,14 +32,31 @@
 └── .nojekyll               # 让 GitHub Pages 跳过 Jekyll 处理
 ```
 
-## 本地查看
+## 本地启动与自检
 
-直接双击 `index.html` 即可。若想用本地服务器（推荐，便于检查路径）：
+不需要联网，也不需要安装任何依赖（有 Python 3 即可，Windows 上通常已自带或可从 python.org 安装）。
 
-```bash
-python -m http.server 8000
-# 浏览器打开 http://localhost:8000/
-```
+| 操作 | 作用 |
+| --- | --- |
+| 双击 `start.cmd` | 先自检，再启动本地服务器并自动打开浏览器 |
+| 双击 `check.cmd` | 只做自检，不启动服务（交作业前跑一遍） |
+| `.\start.ps1` | 同上，启动并打开浏览器 |
+| `.\start.ps1 -CheckOnly` | 只检查 |
+| `.\start.ps1 -Port 9000` | 指定端口（默认 8788，被占用会自动顺延） |
+| `.\start.ps1 -NoBrowser` | 只启动服务，不自动开浏览器 |
+
+自检内容（`tools/check_site.py`，仅用标准库）：
+
+1. 页面与素材是否齐全、有无空文件；
+2. 所有 `src` / `href` 是否指向真实存在的文件，有无绝对路径；
+3. HTML 标签是否闭合，`title` / `lang` / `viewport` / 当前页标记是否正常；
+4. 是否引用了外部 http(s) 资源（断网会失效）；
+5. 每个实验页的「电路图与接线图 / 程序代码 / 运行效果 / 运行说明」四件套是否齐全。
+
+通过时退出码为 0，有问题时退出码为 1 并逐条列出。服务器在独立窗口中运行，关闭该窗口即停止。
+
+不用脚本也可以：直接双击 `index.html`（`file://` 方式），或用
+`python -m http.server 8000` 后访问 http://localhost:8000/。
 
 ## 发布到 GitHub Pages
 
