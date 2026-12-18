@@ -411,3 +411,32 @@ pre code {
 @media (prefers-reduced-motion: reduce) {
   * { transition: none !important; scroll-behavior: auto !important; }
 }
+
+/* ---------------- 项目页 ---------------- */
+.stage + .stage { margin-top: 38px; }
+.stage h3 { font-size: 19px; margin: 4px 0 10px; }
+.stage p { margin: 12px 0; }
+.stage .note { margin: 16px 0 0; }
+.stage .figures { margin: 12px 0 18px; }
+
+.list { margin: 0; padding-left: 1.25em; }
+.list li { margin: 5px 0; }
+.list li::marker { color: var(--accent); }
+
+video {
+  display: block;
+  width: 100%;
+  max-width: 780px;
+  height: auto;
+  margin: 0 auto;
+  border-radius: 10px;
+  border: 1px solid var(--line);
+  background: #000;
+}
+
+.card.featured { grid-column: 1 / -1; }
+
+
+/* 小尺寸原图（历史照片等）不放大到头图宽度 */
+.figures.small { grid-template-columns: minmax(0, 420px); }
+

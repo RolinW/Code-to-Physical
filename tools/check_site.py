@@ -24,8 +24,10 @@ from urllib.parse import unquote
 
 ROOT = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
 
-PAGES = ["index.html", "lab1.html", "lab2.html", "lab3.html", "lab4.html", "lab5.html"]
+PAGES = ["index.html", "lab1.html", "lab2.html", "lab3.html", "lab4.html", "lab5.html",
+         "project-mid.html"]
 LAB_PAGES = ["lab1.html", "lab2.html", "lab3.html", "lab4.html", "lab5.html"]
+PROJECT_PAGES = ["project-mid.html"]
 REQUIRED_ASSETS = [
     "assets/css/style.css",
     "assets/js/log.js",
@@ -51,6 +53,25 @@ REQUIRED_ASSETS = [
     "assets/lab5/wiring-2.jpg",
     "assets/lab5/photoresistor.gif",
     "assets/lab5/sketch.ino",
+    "assets/mid/01-goliath-reference.png",
+    "assets/mid/02-prototype-model.png",
+    "assets/mid/03-model-breakdown.png",
+    "assets/mid/04-control-mechanism.png",
+    "assets/mid/05-bearing-parts.jpg",
+    "assets/mid/06-ga12-n20-motor.jpg",
+    "assets/mid/07-assembly.jpg",
+    "assets/mid/08-parts.jpg",
+    "assets/mid/09-old-track-link.png",
+    "assets/mid/10-old-track-joint.png",
+    "assets/mid/11-redesign-sketch.jpg",
+    "assets/mid/12-track-unit.jpg",
+    "assets/mid/13-track-chain.jpg",
+    "assets/mid/14-trimming.jpg",
+    "assets/mid/15-joining.jpg",
+    "assets/mid/16-track-assembled-1.jpg",
+    "assets/mid/17-track-assembled-2.jpg",
+    "assets/mid/18-track-on-body.jpg",
+    "assets/mid/test-run.mp4",
 ]
 
 VOID = {
@@ -250,6 +271,25 @@ def main():
             problems.append("%s：没有提供源码下载链接" % page)
         print("      %-11s %s" % (page, "四件套齐全" if not missing else "缺失 " + "、".join(missing)))
 
+    # ---------- 项目页字段 ----------
+    print("\n[项目页] 中期创客项目")
+    for page in PROJECT_PAGES:
+        if not os.path.isfile(os.path.join(ROOT, page)):
+            continue
+        html = read_page(page)
+        need = ["项目概览", "制作记录", "遇到的问题和解决过程", "当前进度与下一步"]
+        missing = [s for s in need if s not in html]
+        if missing:
+            problems.append("%s：缺少板块 %s" % (page, "、".join(missing)))
+        if "<video" not in html or ".mp4" not in html:
+            problems.append("%s：缺少演示视频 <video>" % page)
+        if "物料清单" not in html:
+            problems.append("%s：缺少「物料清单」" % page)
+        if "团队介绍" not in html:
+            problems.append("%s：缺少「团队介绍」" % page)
+        print("      %-16s %s" % (page, "字段齐全（概览 / 制作记录 / 问题与解决 / 演示 / 下一步）"
+                                  if not missing else "缺失 " + "、".join(missing)))
+
     # ---------- 未被引用的素材 ----------
     for asset in REQUIRED_ASSETS:
         full = os.path.normpath(os.path.join(ROOT, asset)).lower()
@@ -260,9 +300,14 @@ def main():
     index_html = read_page("index.html") if os.path.isfile(os.path.join(ROOT, "index.html")) else ""
     todo = index_html.count("待填写")
 
+    mid_html = read_page("project-mid.html") if os.path.isfile(os.path.join(ROOT, "project-mid.html")) else ""
+    mid_todo = mid_html.count("待补充")
+
     print("\n" + "-" * 66)
     if todo:
         print("待补充：首页有 %d 处「待填写」（姓名 / 学号）" % todo)
+    if mid_todo:
+        print("待补充：中期项目页有 %d 处「待补充」（团队成员）" % mid_todo)
     for n in notes:
         print("提示：" + n)
     print("统计：%d 个页面、%d 张图片/录屏" % (len(PAGES), total_images))
