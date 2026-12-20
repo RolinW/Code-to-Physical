@@ -100,6 +100,7 @@ REQUIRED_ASSETS = [
     "assets/end/16-heartbreak.jpg",
     "assets/end/mech-test-1.mp4",
     "assets/end/mech-test-2.mp4",
+    "assets/end/electric-success.mp4",
 ]
 
 VOID = {
