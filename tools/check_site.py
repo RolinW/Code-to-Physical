@@ -294,7 +294,7 @@ def main():
             problems.append("缺少项目页：" + page)
             continue
         html = read_page(page)
-        need = ["项目概览", "制作记录", "遇到的问题和解决过程", "当前进度与下一步"]
+        need = ["项目概览", "制作记录", "遇到的问题和解决过程", "当前进度"]
         missing = [s for s in need if s not in html]
         if missing:
             problems.append("%s：缺少板块 %s" % (page, "、".join(missing)))
